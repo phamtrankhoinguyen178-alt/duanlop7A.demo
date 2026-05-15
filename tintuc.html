@@ -5,13 +5,13 @@
 <title>Tin tức lớp 7A</title>
 
 <style>
+
 body{
 margin:0;
 font-family:Arial;
 background:linear-gradient(135deg,#4facfe,#00f2fe);
 color:white;
 }
-
 
 .back{
 position:fixed;
@@ -22,14 +22,14 @@ color:white;
 padding:10px 15px;
 border-radius:8px;
 text-decoration:none;
+font-weight:bold;
+z-index:1000;
 }
-
 
 h1{
 text-align:center;
 margin-top:60px;
 }
-
 
 .container{
 max-width:1000px;
@@ -37,8 +37,8 @@ margin:40px auto;
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
 gap:20px;
+padding:10px;
 }
-
 
 .news{
 background:white;
@@ -54,13 +54,11 @@ cursor:pointer;
 transform:scale(1.05);
 }
 
-
 .news img{
 width:100%;
 height:180px;
 object-fit:cover;
 }
-
 
 .content{
 padding:15px;
@@ -82,14 +80,116 @@ margin-bottom:10px;
 font-size:14px;
 color:#555;
 }
-</style>
 
-<script>
-function xemTin(tieuDe){
-alert("Bạn vừa mở: " + tieuDe);
+/* popup */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+padding:20px;
+box-sizing:border-box;
 }
-</script>
 
+.popup-box{
+background:white;
+color:black;
+width:90%;
+max-width:700px;
+max-height:90vh;
+overflow-y:auto;
+border-radius:20px;
+padding:25px;
+animation:show 0.4s;
+position:relative;
+}
+
+.popup-box img{
+width:100%;
+border-radius:15px;
+margin-bottom:15px;
+cursor:pointer;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+font-size:28px;
+cursor:pointer;
+color:red;
+font-weight:bold;
+}
+
+.article-title{
+font-size:28px;
+font-weight:bold;
+margin-bottom:10px;
+color:#1565c0;
+}
+
+.article-date{
+color:gray;
+margin-bottom:20px;
+}
+
+.article-text{
+font-size:17px;
+line-height:1.7;
+}
+
+@keyframes show{
+from{
+transform:scale(0.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+/* xem ảnh lớn */
+
+#imgBox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+flex-direction:column;
+}
+
+#imgBox img{
+max-width:90%;
+max-height:85%;
+border-radius:15px;
+box-shadow:0 0 20px white;
+}
+
+#imgBox span{
+position:absolute;
+top:20px;
+right:35px;
+font-size:40px;
+color:white;
+cursor:pointer;
+font-weight:bold;
+}
+
+</style>
 </head>
 
 <body>
@@ -100,43 +200,141 @@ alert("Bạn vừa mở: " + tieuDe);
 
 <div class="container">
 
-<div class="news" onclick="xemTin('Lớp 7A đạt giải thi đua')">
-<img src="https://picsum.photos/400/200?1">
-<div class="content">
-<div class="date">📅 25/03/2026</div>
-<div class="title">🏆 Lớp 7A đạt giải thi đua xuất sắc</div>
-<div class="desc">Lớp 7A đã đạt thành tích cao trong phong trào thi đua tháng 3...</div>
-</div>
-</div>
+<div class="news" onclick="xemTin(
+'🌳 Hoạt động ngoại khóa đầy thú vị',
+'20/03/2026',
+'hoatdongngoaikhoa.jpg',
+'Nhà trường đã tổ chức buổi hoạt động ngoại khóa với nhiều trò chơi hấp dẫn và bổ ích. Các bạn học sinh lớp 7A tham gia rất nhiệt tình trong các hoạt động tập thể như kéo co, nhảy bao bố và tìm hiểu thiên nhiên. Buổi ngoại khóa giúp học sinh thư giãn sau những giờ học căng thẳng và tăng tinh thần đoàn kết giữa các thành viên trong lớp.'
+)">
 
-<div class="news" onclick="xemTin('Hoạt động ngoại khóa')">
-<img src="https://picsum.photos/400/200?2">
+<img src="hoatdongngoaikhoa.jpg">
+
 <div class="content">
 <div class="date">📅 20/03/2026</div>
 <div class="title">🌳 Hoạt động ngoại khóa đầy thú vị</div>
-<div class="desc">Các bạn học sinh đã tham gia hoạt động ngoài trời rất vui vẻ...</div>
+<div class="desc">
+Các bạn học sinh đã tham gia hoạt động ngoài trời rất vui vẻ...
+</div>
 </div>
 </div>
 
-<div class="news" onclick="xemTin('Thi học kỳ')">
+<div class="news" onclick="xemTin(
+'📚 Chuẩn bị thi học kỳ',
+'15/03/2026',
+'https://picsum.photos/800/400?3',
+'Để chuẩn bị cho kỳ thi học kỳ sắp tới, các bạn học sinh lớp 7A đang tích cực ôn tập kiến thức ở tất cả các môn học. Giáo viên các bộ môn đã hướng dẫn nhiều dạng bài tập quan trọng nhằm giúp học sinh tự tin hơn khi bước vào kỳ thi. Nhiều bạn học sinh còn lập nhóm học tập để hỗ trợ nhau cùng tiến bộ.'
+)">
+
 <img src="https://picsum.photos/400/200?3">
+
 <div class="content">
 <div class="date">📅 15/03/2026</div>
 <div class="title">📚 Chuẩn bị thi học kỳ</div>
-<div class="desc">Các bạn học sinh đang ôn tập chăm chỉ cho kỳ thi sắp tới...</div>
+<div class="desc">
+Các bạn học sinh đang ôn tập chăm chỉ cho kỳ thi sắp tới...
+</div>
 </div>
 </div>
 
-<div class="news" onclick="xemTin('Sinh hoạt lớp')">
-<img src="https://picsum.photos/400/200?4">
+
+<!-- SINH HOẠT LỚP -->
+
+<div class="news" onclick="xemTin(
+'🎉 Buổi sinh hoạt lớp sôi động',
+'10/03/2026',
+'hinhanhlop7asinhhoatlop.jpg',
+'Buổi sinh hoạt lớp tuần này diễn ra vô cùng sôi động với nhiều tiết mục văn nghệ và trò chơi vui nhộn. Các bạn học sinh đã cùng nhau chia sẻ những câu chuyện thú vị trong học tập cũng như cuộc sống. Không khí vui vẻ giúp cả lớp thêm gắn kết và tạo động lực học tập tốt hơn.'
+)">
+
+<img src="hinhanhlop7asinhhoatlop.jpg">
+
 <div class="content">
 <div class="date">📅 10/03/2026</div>
 <div class="title">🎉 Buổi sinh hoạt lớp sôi động</div>
-<div class="desc">Lớp 7A đã tổ chức buổi sinh hoạt với nhiều trò chơi hấp dẫn...</div>
+<div class="desc">
+Lớp 7A đã tổ chức buổi sinh hoạt với nhiều trò chơi hấp dẫn...
+</div>
 </div>
 </div>
 
 </div>
+
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<div class="close" onclick="dongPopup()">×</div>
+
+<img id="popupImg" onclick="openImg(this)">
+
+<div class="article-title" id="popupTitle"></div>
+
+<div class="article-date" id="popupDate"></div>
+
+<div class="article-text" id="popupText"></div>
+
+</div>
+
+</div>
+
+
+
+<div id="imgBox" onclick="closeImg()">
+<span>✖</span>
+<img id="bigImg">
+</div>
+
+
+<script>
+
+function xemTin(title,date,img,text){
+
+document.getElementById("popup").style.display="flex";
+
+document.getElementById("popupTitle").innerText=title;
+
+document.getElementById("popupDate").innerText="📅 " + date;
+
+document.getElementById("popupImg").src=img;
+
+document.getElementById("popupText").innerText=text;
+
+}
+
+function dongPopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+window.onclick=function(e){
+
+if(e.target==document.getElementById("popup")){
+
+dongPopup();
+
+}
+
+}
+
+function openImg(img){
+
+document.getElementById("imgBox").style.display="flex";
+
+document.getElementById("bigImg").src=img.src;
+
+}
+
+function closeImg(){
+
+document.getElementById("imgBox").style.display="none";
+
+}
+
+</script>
 
 </body>
 </html>

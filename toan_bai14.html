@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 14: Trường hợp bằng nhau thứ hai và thứ ba của tam giác</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#743317,#440bef);
+    color:white;
+    text-align:center;
+}
+
+.box{
+    background:white;
+    color:black;
+    width:70%;
+    margin:60px auto;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+.back{
+    position:fixed;
+    top:15px;
+    left:15px;
+    background:#00bcd4;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.img{
+    width:200px;
+    display:block;
+    margin:20px auto;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#imgBox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+#imgBox img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+#imgBox span{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<a href="toan_hk1.html" class="back">⬅ Quay lại</a>
+
+<div class="box">
+    <h2>📘Bài 14: Trường hợp bằng nhau thứ hai và thứ ba của tam giác</h2>
+    <h3>1. Trường hợp bằng nhau thứ hai của tam giác: cạnh – góc – cạnh (c.g.c)</h3>
+    <img src="anhhinh1.jpg" class="img" onclick="openImg(this)">
+    <p>• Trong tam giác ABC, góc BAC (hay góc A) được gọi là góc xen giữa của hai cạnh AB và AC.</p>
+    <p>• Nếu hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác đó bằng nhau.</p>
+    <h3>🧠 2. Trường hợp bằng nhau thứ ba của tam giác: góc – cạnh – góc (g.c.g)</h3>
+    <img src="hinhanh2.jpg" class="img" onclick="openImg(this)">
+    <p>• Trong tam giác ABC, hai góc ABC, ACB (hay góc B và góc C) được gọi là hai góc kề cạnh BC của tam giác ABC.</p>
+    <p>• Nếu một cạnh và hai góc kề của tam giác này bằng một cạnh và hai góc kề của tam giác kia thì hai tam giác đó bằng nhau.</p>
+</div>
+<div id="imgBox" onclick="closeImg()">
+    <span>✖</span>
+    <img id="bigImg">
+</div>
+
+<script>
+function openImg(img){
+    document.getElementById("imgBox").style.display = "flex";
+    document.getElementById("bigImg").src = img.src;
+}
+
+function closeImg(){
+    document.getElementById("imgBox").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>

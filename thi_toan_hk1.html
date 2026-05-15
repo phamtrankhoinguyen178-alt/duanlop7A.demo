@@ -50,7 +50,11 @@ transform:scale(1.05);
 opacity:0.9;
 }
 
-.question{text-align:left;margin-bottom:15px}
+.question{
+text-align:left;
+margin-bottom:20px;
+}
+
 .correct{color:green}
 .wrong{color:red}
 
@@ -62,85 +66,185 @@ font-weight:bold;
 }
 
 @keyframes fadeIn{
-from{opacity:0; transform:translateY(20px);}
-to{opacity:1; transform:translateY(0);}
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 </style>
 </head>
 
 <body>
 
-
 <div id="home" class="container">
-    <div class="title">📐 QUIZ TOÁN LỚP 7 - HK1</div>
-    <button class="btn start" onclick="startQuiz()">🚀 Bắt đầu</button>
-    <button class="btn home" onclick="goHome()">⬅ Trang chủ</button>
-</div>
+<div class="title">📐 QUIZ TOÁN LỚP 7 - HK1</div>
 
+<button class="btn start" onclick="startQuiz()">
+🚀 Bắt đầu
+</button>
+
+<button class="btn home" onclick="goHome()">
+⬅ Trang chủ
+</button>
+</div>
 
 <div id="quizPage" class="container" style="display:none;">
-    <div class="title">📝 Bài kiểm tra</div>
-    <div id="timer">⏱ 30:00</div>
-    <div id="quiz"></div>
-    <button class="btn submit" onclick="submitQuiz()">Nộp bài</button>
-    <button class="btn cancel" onclick="cancelQuiz()">Hủy bài</button>
+<div class="title">📝 Bài kiểm tra</div>
+
+<div id="timer">⏱ 30:00</div>
+
+<div id="quiz"></div>
+
+<button class="btn submit" onclick="submitQuiz()">
+Nộp bài
+</button>
+
+<button class="btn cancel" onclick="cancelQuiz()">
+Hủy bài
+</button>
 </div>
 
-
 <div id="resultPage" class="container" style="display:none;">
-    <div class="title">🎯 Kết quả</div>
-    <div id="score"></div>
-    <div id="answers"></div>
-    <button class="btn home" onclick="goHome()">Trang chủ</button>
+<div class="title">🎯 Kết quả</div>
+
+<div id="score"></div>
+
+<div id="answers"></div>
+
+<button class="btn home" onclick="goHome()">
+Trang chủ
+</button>
 </div>
 
 <script>
 
-
 const bank = [
-{q:"2 + 3 = ?",a:["4","5","6","7"],correct:1},
-{q:"5 × 6 = ?",a:["30","25","20","35"],correct:0},
-{q:"10 - 7 = ?",a:["2","3","4","5"],correct:1},
-{q:"12 ÷ 3 = ?",a:["3","4","5","6"],correct:1},
 
-{q:"Số đối của 5 là?",a:["-5","5","0","1"],correct:0},
-{q:"| -7 | = ?",a:["-7","7","0","1"],correct:1},
+{q:"Tập hợp số hữu tỉ được kí hiệu là:",a:["N","Z","Q","R"],correct:2},
 
-{q:"3² = ?",a:["6","9","12","3"],correct:1},
-{q:"√16 = ?",a:["2","3","4","5"],correct:2},
+{q:"Số hữu tỉ là số viết được dưới dạng:",a:[
+"a+b",
+"a-b",
+"a/b với b ≠ 0",
+"a×b"
+],correct:2},
 
-{q:"Phân số 1/2 = ?",a:["0.5","0.2","2","1"],correct:0},
-{q:"1/4 + 1/4 = ?",a:["1/2","1/4","2/4","1"],correct:0},
+{q:"Trong các số sau, số nào là số hữu tỉ?",a:[
+"√2",
+"π",
+"0,75",
+"√5"
+],correct:2},
 
-{q:"5x = 20 → x = ?",a:["2","3","4","5"],correct:2},
-{q:"x + 3 = 7 → x = ?",a:["3","4","5","6"],correct:1},
+{q:"Số đối của -8 là:",a:["8","-8","0","1"],correct:0},
 
-{q:"Chu vi hình vuông cạnh 4 là?",a:["8","12","16","20"],correct:2},
-{q:"Diện tích hình vuông cạnh 4 là?",a:["8","12","16","20"],correct:2},
+{q:"Giá trị tuyệt đối của -15 là:",a:["-15","15","0","1"],correct:1},
 
-{q:"Tam giác có tổng 3 góc bằng?",a:["90°","180°","360°","270°"],correct:1},
-{q:"Góc vuông là?",a:["45°","60°","90°","120°"],correct:2},
+{q:"Kết quả của (-3)+7 là:",a:["4","-4","10","-10"],correct:0},
 
-{q:"7 × 8 = ?",a:["54","56","58","60"],correct:1},
-{q:"9 + 6 = ?",a:["14","15","16","17"],correct:1},
+{q:"Kết quả của 5-12 là:",a:["7","-7","17","-17"],correct:1},
 
-{q:"15 - 5 = ?",a:["5","10","15","20"],correct:1},
-{q:"20 ÷ 5 = ?",a:["2","3","4","5"],correct:2}
+{q:"Kết quả của (-4)×(-5) là:",a:["-20","20","9","-9"],correct:1},
+
+{q:"Kết quả của (-18):6 là:",a:["3","-3","6","-6"],correct:1},
+
+{q:"Trong các số sau, số nào là số nguyên âm?",a:["5","0","-7","9"],correct:2},
+
+{q:"Số nào sau đây lớn nhất?",a:["-1","0","2","5"],correct:3},
+
+{q:"Số nào sau đây nhỏ nhất?",a:["-10","-5","0","3"],correct:0},
+
+{q:"Phân số tối giản của 12/18 là:",a:["2/3","3/4","4/5","5/6"],correct:0},
+
+{q:"0,25 viết dưới dạng phân số là:",a:["1/2","1/4","2/5","3/4"],correct:1},
+
+{q:"Số thập phân hữu hạn là:",a:["0,(3)","1,25","π","√2"],correct:1},
+
+{q:"Số thập phân vô hạn tuần hoàn là:",a:["0,(6)","1,2","√3","5"],correct:0},
+
+{q:"Kết quả của 2² là:",a:["2","4","6","8"],correct:1},
+
+{q:"Kết quả của 3³ là:",a:["6","9","18","27"],correct:3},
+
+{q:"√64 bằng:",a:["6","7","8","9"],correct:2},
+
+{q:"Căn bậc hai số học của 49 là:",a:["-7","7","14","49"],correct:1},
+
+{q:"Hai góc đối đỉnh thì:",a:[
+"Kề nhau",
+"Bằng nhau",
+"Phụ nhau",
+"Bù nhau"
+],correct:1},
+
+{q:"Hai góc kề bù có tổng số đo bằng:",a:["90°","120°","180°","360°"],correct:2},
+
+{q:"Góc vuông có số đo:",a:["45°","60°","90°","180°"],correct:2},
+
+{q:"Góc bẹt có số đo:",a:["90°","120°","180°","360°"],correct:2},
+
+{q:"Qua một điểm nằm ngoài một đường thẳng chỉ có:",a:[
+"Một đường thẳng song song",
+"Hai đường thẳng song song",
+"Ba đường thẳng song song",
+"Vô số đường thẳng song song"
+],correct:0},
+
+{q:"Nếu một đường thẳng cắt hai đường thẳng song song thì:",a:[
+"Hai góc sole trong bằng nhau",
+"Hai góc đối đỉnh bù nhau",
+"Hai góc kề nhau bằng nhau",
+"Hai góc trong cùng phía bằng nhau"
+],correct:0},
+
+{q:"Tổng ba góc của một tam giác bằng:",a:["90°","180°","270°","360°"],correct:1},
+
+{q:"Tam giác vuông có:",a:[
+"Một góc vuông",
+"Hai góc vuông",
+"Ba góc vuông",
+"Không có góc vuông"
+],correct:0},
+
+{q:"Tam giác cân có:",a:[
+"Ba cạnh bằng nhau",
+"Hai cạnh bằng nhau",
+"Một cạnh bằng nhau",
+"Không cạnh nào bằng nhau"
+],correct:1},
+
+{q:"Tam giác đều có:",a:[
+"Ba góc bằng nhau",
+"Hai góc bằng nhau",
+"Một góc vuông",
+"Một góc tù"
+],correct:0}
+
 ];
 
-
-let questions=[], timeLeft=1800, interval;
-
+let questions = [];
+let timeLeft = 1800;
+let interval;
 
 function startQuiz(){
+
 document.getElementById("home").style.display="none";
 document.getElementById("quizPage").style.display="block";
 
-questions=[...bank].sort(()=>0.5-Math.random()).slice(0,20);
+questions=[...bank]
+.sort(()=>0.5-Math.random())
+.slice(0,20);
+
 loadQuiz();
 
 timeLeft=1800;
+
 interval=setInterval(()=>{
+
 timeLeft--;
 
 let m=Math.floor(timeLeft/60);
@@ -160,54 +264,98 @@ submitQuiz();
 }
 
 },1000);
-}
 
+}
 
 function loadQuiz(){
-let html="";
-questions.forEach((q,i)=>{
-html+=`<div class="question"><p>${i+1}. ${q.q}</p>`;
-q.a.forEach((c,j)=>{
-html+=`<label><input type="radio" name="q${i}" value="${j}"> ${c}</label><br>`;
-});
-html+="</div>";
-});
-document.getElementById("quiz").innerHTML=html;
-}
 
+let html="";
+
+questions.forEach((q,i)=>{
+
+html+=`
+<div class="question">
+<p><b>${i+1}. ${q.q}</b></p>
+`;
+
+q.a.forEach((c,j)=>{
+
+html+=`
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${c}
+</label><br>
+`;
+
+});
+
+html+="</div>";
+
+});
+
+document.getElementById("quiz").innerHTML=html;
+
+}
 
 function submitQuiz(){
+
 clearInterval(interval);
-let score=0,html="";
+
+let score=0;
+let html="";
 
 questions.forEach((q,i)=>{
+
 let ans=document.querySelector(`input[name="q${i}"]:checked`);
-let user=ans?parseInt(ans.value):-1;
+
+let user=ans ? parseInt(ans.value) : -1;
 
 if(user===q.correct){
+
 score++;
-html+=`<p class="correct">Câu ${i+1}: Đúng</p>`;
+
+html+=`
+<p class="correct">
+✅ Câu ${i+1}: Đúng
+</p>
+`;
+
 }else{
-html+=`<p class="wrong">Câu ${i+1}: Sai (Đáp án: ${q.a[q.correct]})</p>`;
+
+html+=`
+<p class="wrong">
+❌ Câu ${i+1}: Sai
+(Đáp án: ${q.a[q.correct]})
+</p>
+`;
+
 }
+
 });
 
 document.getElementById("quizPage").style.display="none";
+
 document.getElementById("resultPage").style.display="block";
 
-document.getElementById("score").innerText=`Điểm: ${score}/20`;
-document.getElementById("answers").innerHTML=html;
-}
+document.getElementById("score").innerHTML=
+`<h2>Điểm: ${score}/20</h2>`;
 
+document.getElementById("answers").innerHTML=html;
+
+}
 
 function cancelQuiz(){
+
 clearInterval(interval);
+
 window.location.href="index.html";
+
 }
 
-
 function goHome(){
+
 window.location.href="index.html";
+
 }
 
 </script>

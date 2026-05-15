@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 17: Thu thập và phân loại dữ liệu</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#743317,#440bef);
+    color:white;
+    text-align:center;
+}
+
+.box{
+    background:white;
+    color:black;
+    width:70%;
+    margin:60px auto;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+.back{
+    position:fixed;
+    top:15px;
+    left:15px;
+    background:#00bcd4;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.img{
+    width:200px;
+    display:block;
+    margin:20px auto;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#imgBox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+#imgBox img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+#imgBox span{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<a href="toan_hk1.html" class="back">⬅ Quay lại</a>
+
+<div class="box">
+    <h2>📘Bài 17: Thu thập và phân loại dữ liệu</h2>
+    <h3>1. Thu thập và phân loại dữ liệu</h3>
+    <p>• Dữ liệu được phân loại theo sơ đồ sau:</p>
+    <img src="hinhanh5.jpg" class="img" onclick="openImg(this)">
+    <p>• Dữ liệu là số còn gọi là dữ liệu định lượng.</p>
+    <p>• Dữ liệu không là số còn gọi là dữ liệu định tính.</p>
+    <h3>🧠 Chú ý:</h3>
+    <p>• Dữ liệu không là số có thể phân thành hai loại:</p>
+    <p>+ Loại không thể sắp thứ tự (chẳng hạn dữ liệu về tên các nước: Việt Nam, Lào, Thái Lan, …).</p>
+    <p>+ Loại có thể sắp xếp thứ tự (chẳng hạn dữ liệu về xếp loại học lực của học sinh: Giỏi, Khá, Trung bình, Yếu, Kém).</p>
+    <h3>2. Tính đại diện của dữ liệu</h3>
+    <p>• Để có thể đưa ra các kết luận hợp lí, dữ liệu thu được phải đảm bảo tính đại diện cho toàn bộ đối tượng đang được quan tâm.</p>
+    <div id="imgBox" onclick="closeImg()">
+    <span>✖</span>
+    <img id="bigImg">
+</div>
+
+<script>
+function openImg(img){
+    document.getElementById("imgBox").style.display = "flex";
+    document.getElementById("bigImg").src = img.src;
+}
+
+function closeImg(){
+    document.getElementById("imgBox").style.display = "none";
+}
+</script>
+</body>
+</html>

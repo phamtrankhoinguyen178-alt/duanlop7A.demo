@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 25: Đa thức một biến </title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#743317,#440bef);
+    color:white;
+    text-align:center;
+}
+
+.box{
+    background:white;
+    color:black;
+    width:70%;
+    margin:60px auto;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+.back{
+    position:fixed;
+    top:15px;
+    left:15px;
+    background:#00bcd4;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.img{
+    width:200px;
+    display:block;
+    margin:20px auto;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#imgBox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+#imgBox img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+#imgBox span{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<a href="toan_hk2.html" class="back">⬅ Quay lại</a>
+
+<div class="box">
+    <h2>📘Bài 25: Đa thức một biến </h2>
+    <h3>1. Đơn thức một biến</h3>
+    <p>• Đơn thức một biến (gọi tắt là đơn thức) là biểu thức đại số có dạng tích của một số thực với một lũy thừa của biến, trong đó số thực gọi là hệ số, số mũ của lũy thừa của biến gọi là bậc của đơn thức.</p>
+    <p>• Cộng (hay trừ) hai đơn thức cùng bậc bằng cách cộng (hay trừ) các hệ số với nhau và giữ nguyên lũy thừa của biến. Tổng nhận được là một đơn thức.</p>
+    <p>• Nhân hai đơn thức tùy ý bằng cách nhân hai hệ số với nhau và nhân hai lũy thừa của biến với nhau. Tích nhận được là một đơn thức.</p>
+    <h3>Chú ý:</h3>
+    <p>• Một số khác 0 được gọi là đơn thức bậc 0.</p>
+    <p>• Số 0 cũng được coi là một đơn thức. Đơn thức này không có bậc.</p>
+    <h3>2. Khái niệm đa thức một biến</h3>
+    <p>• Đa thức một biến (gọi tắt là đa thức) là tổng của những đơn thức của cùng một biến; mỗi đơn thức trong tổng gọi là một hạng tử của đa thức đó.</p>
+    <p>• Một đơn thức cũng là một đa thức.</p>
+    <p>• Số 0 cũng được coi là một đa thức, gọi là đa thức không.</p>
+    <h3>Chú ý:</h3>
+    <p>• Ta thường kí hiệu đa thức bằng một chữ cái in hoa. Đôi khi còn viết thêm kí hiệu biến trong ngoặc đơn.</p>
+    <h3>3. Đa thức một biến thu gọn</h3>
+    <p>• Đa thức thu gọn là đa thức không chứa hai đơn thức nào cùng bậc.</p>
+    <p>• Nếu một đa thức có chứa những đơn thức cùng bậc (đa thức chưa thu gọn) thì ta có thể đưa nó về dạng thu gọn.</p>
+    <h3>4. Sắp xếp đa thức một biến</h3>
+    <p>• Đối với các đa thức khác đa thức 0, để thuận lợi cho việc tính toán các đa thức một biến, người ta thường viết chúng dưới dạng thu gọn và sắp xếp các hạng tử của nó theo lũy thừa giảm dần của biến.</p>
+    <h3>5. Bậc và các hệ số của một đa thức</h3>
+    <p>Trong một đa thức thu gọn và khác đa thức 0:</p>
+    <p>• Bậc của hạng tử có bậc cao nhất gọi là bậc của đa thức đó.</p>
+    <p>• Hệ số của hạng tử có bậc cao nhất gọi là hệ số cao nhất của đa thức đó.</p>
+    <p>• Hệ số của hạng tử bậc 0 gọi là hệ số tự do của đa thức đó.</p>
+    <h3>Chú ý:</h3>
+    <p>• Đa thức không là đa thức không có bậc.</p>
+    <p>• Trong một đa thức thu gọn, hệ số cao nhất phải khác 0 (các hệ số khác có thể bằng 0)</p>
+    <p>• Muốn tìm bậc của một đa thức chưa thu gọn, ta phải thu gọn đa thức đó.</p>
+    <h3>6. Nghiệm của đa thức một biến</h3>
+    <p>• Nếu tại x = a (a là một số), đa thức F(x) có giá trị bằng 0, tức là F(a) = 0, thì ta gọi a (hoặc x = a) là một nghiệm của đa thức F(x).</p>
+    <p>• Một đa thức có thể có nhiều nghiệm hoặc không có nghiệm.</p>
+    <p>• Một đa thức có hệ số tự do bằng 0 thì x = 0 là một nghiệm của đa thức đó.</p>
+    <div id="imgBox" onclick="closeImg()">
+    <span>✖</span>
+    <img id="bigImg">
+</div>
+
+<script>
+function openImg(img){
+    document.getElementById("imgBox").style.display = "flex";
+    document.getElementById("bigImg").src = img.src;
+}
+
+function closeImg(){
+    document.getElementById("imgBox").style.display = "none";
+}
+</script>
+</body>
+</html>

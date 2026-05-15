@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 27: Phép nhân đa thức một biến </title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#743317,#440bef);
+    color:white;
+    text-align:center;
+}
+
+.box{
+    background:white;
+    color:black;
+    width:70%;
+    margin:60px auto;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+.back{
+    position:fixed;
+    top:15px;
+    left:15px;
+    background:#00bcd4;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.img{
+    width:200px;
+    display:block;
+    margin:20px auto;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#imgBox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+#imgBox img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+#imgBox span{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<a href="toan_hk2.html" class="back">⬅ Quay lại</a>
+
+<div class="box">
+    <h2>📘Bài 27: Phép nhân đa thức một biến </h2>
+    <h3>1. Nhân đơn thức với đa thức</h3>
+    <p>Muốn nhân một đơn thức với một đa thức, ta nhân đơn thức vời từng hạng tử của đa thức rồi cộng các tích với nhau.</p>
+    <h3>2. Nhân đa thức với đa thức</h3>
+    <p>Muốn nhân một đa thức với một đa thức, ta nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích với nhau.</p>
+    <h3>Chú ý:</h3>
+    <p>• Ta có thể trình bày phép nhân một đa thức với một đa thức bằng cách đặt tính.</p>
+    <p>Khi trình bày theo cách này ta cần:</p>
+    <p>+ Nhân lần lượt mỗi hạng tử ở dòng dưới với đa thức ở dòng trên và viết kết quả trong một dòng riêng.</p>
+    <p>+ Viết các dòng sao cho các hạng tử cùng bậc thẳng cột với nhau (để thực hiện phép cộng theo cột).</p>
+    <p>+ Khi nhân các hạng tử ở dòng dưới với đa thức ở dòng trên, ta nên nhân các hạng tử theo thứ tự từ bậc thấp đến bậc cao.</p>
+    <p>• Phép nhân đa thức cũng có các tính chất:</p>
+    <p>+ Giao hoán: A.B = B.A.</p>
+    <p>+ Kết hợp: (A.B).C = A.(B.C).</p>
+    <p>+ Phân phối đối với phép cộng: A.(B + C) = A.B + A.C.</p>
+    <div id="imgBox" onclick="closeImg()">
+    <span>✖</span>
+    <img id="bigImg">
+</div>
+
+<script>
+function openImg(img){
+    document.getElementById("imgBox").style.display = "flex";
+    document.getElementById("bigImg").src = img.src;
+}
+
+function closeImg(){
+    document.getElementById("imgBox").style.display = "none";
+}
+</script>
+</body>
+</html>

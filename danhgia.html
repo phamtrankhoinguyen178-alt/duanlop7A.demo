@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đánh Giá Học Sinh</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.container{
+width:95%;
+max-width:1400px;
+margin:30px auto;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#1565c0;
+}
+
+.top-buttons{
+display:flex;
+gap:15px;
+justify-content:center;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.math{background:#4caf50;color:white;}
+.literature{background:#ff9800;color:white;}
+.english{background:#2196f3;color:white;}
+.back{background:#f44336;color:white;}
+.teacher{background:#9c27b0;color:white;}
+.student{background:#009688;color:white;}
+.save{background:#4caf50;color:white;}
+
+.hidden{
+display:none;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+font-size:14px;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#1976d2;
+color:white;
+}
+
+textarea{
+width:100%;
+height:60px;
+resize:none;
+border-radius:8px;
+padding:5px;
+}
+
+input[type=password]{
+padding:10px;
+width:250px;
+border-radius:10px;
+border:1px solid #999;
+}
+
+.score-table th{
+background:#00897b;
+}
+
+.mode-box{
+text-align:center;
+margin-top:20px;
+}
+
+.title2{
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
+color:#333;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 ĐÁNH GIÁ HỌC SINH</h1>
+
+<div class="top-buttons">
+<button class="math" onclick="chonMon('Toán')">📐 Môn Toán</button>
+<button class="literature" onclick="chonMon('Văn')">📖 Môn Văn</button>
+<button class="english" onclick="chonMon('Anh')">🌍 Môn Anh</button>
+<button class="back" onclick="window.location.href='index.html'">⬅ Trang Chủ</button>
+</div>
+
+<div id="chonVaiTro" class="hidden mode-box">
+<h2>Bạn là?</h2>
+
+<button class="teacher" onclick="teacherMode()">
+👨‍🏫 Giáo viên
+</button>
+
+<button class="student" onclick="studentMode()">
+🎓 Học sinh
+</button>
+</div>
+
+<div id="passwordBox" class="hidden mode-box">
+<h2>🔐 Nhập mã giáo viên</h2>
+
+<input type="password" id="teacherPass" placeholder="Nhập mã">
+
+<br><br>
+
+<button class="teacher" onclick="checkPassword()">
+Xác nhận
+</button>
+</div>
+
+<div id="content" class="hidden">
+
+<div class="title2" id="subjectTitle"></div>
+
+<h2>📋 Đánh Giá Học Kỳ 1</h2>
+
+<table>
+<thead>
+<tr>
+<th>STT</th>
+<th>Họ Và Tên</th>
+<th>Đánh Giá</th>
+</tr>
+</thead>
+
+<tbody id="studentTable"></tbody>
+</table>
+
+<h2>📊 Điểm Tổng Kết Cả Năm</h2>
+
+<table class="score-table">
+<thead>
+<tr>
+<th>STT</th>
+<th>Họ Và Tên</th>
+<th>Toán</th>
+<th>LS & ĐL</th>
+<th>KHTN</th>
+<th>Tin</th>
+<th>Văn</th>
+<th>Tiếng Anh</th>
+<th>GDCD</th>
+<th>Công Nghệ</th>
+</tr>
+</thead>
+
+<tbody id="scoreTable"></tbody>
+</table>
+
+<br>
+
+<div style="text-align:center">
+<button id="saveBtn" class="save hidden" onclick="saveData()">
+💾 Lưu Đánh Giá
+</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let currentSubject = "";
+let isTeacher = false;
+
+const password = "12321";
+
+const students = [
+
+{
+name:"MAI TRÂM ANH",
+review:"Học tốt, chăm ngoan.",
+scores:["6.8","7.4","8.0","8.7","7.9","7.7","8.5","8.3"]
+},
+
+{
+name:"NGUYỄN HOÀNG ANH",
+review:"Tiếp thu bài nhanh.",
+scores:["9.5","8.4","9.1","9.2","7.0","7.3","7.6","7.5"]
+},
+
+{
+name:"NGUYỄN QUỐC ANH",
+review:"Cần cố gắng hơn.",
+scores:["4.1","5.0","5.8","5.4","5.4","5.5","5.7","5.5"]
+},
+
+{
+name:"PHẠM QUỐC ANH",
+review:"Cần chăm học hơn.",
+scores:["4.5","4.2","5.5","5.7","4.0","5.8","4.2","4.2"]
+},
+
+{
+name:"NGUYỄN GIA BẢO",
+review:"Học khá tốt.",
+scores:["6.8","8.0","8.1","8.2","7.3","6.4","7.9","8.2"]
+},
+
+{
+name:"TRẦN MỴ CHÂM",
+review:"Học sinh giỏi.",
+scores:["8.1","8.9","9.3","8.7","9.1","8.3","9.0","9.3"]
+},
+
+{
+name:"PHAN NGỌC BẢO CHÂU",
+review:"Học tốt, chăm ngoan.",
+scores:["x","9.9","9.6","9.8","9.9","9.2","9.8","9.2"]
+},
+
+{
+name:"TRẦN HẢI CHÂU",
+review:"Học tốt, chăm ngoan.",
+scores:["7.6","8.5","8.6","8.6","8.6","7.9","8.5","8.8"]
+},
+
+{
+name:"TRẦN CÔNG CHÍNH",
+review:"Học tập ổn định.",
+scores:["8.1","7.9","8.1","7.7","7.1","6.7","7.1","7.7"]
+},
+
+{
+name:"NGUYỄN NGỌC BĂNG DI",
+review:"Có tiến bộ.",
+scores:["6.1","7.5","8.0","7.1","7.3","6.9","8.4","7.2"]
+},
+
+{
+name:"PHẠM THỊ NGỌC DIỆP",
+review:"Học tốt, chăm ngoan.",
+scores:["8.4","9.0","9.0","8.9","8.5","8.0","9.3","9.2"]
+},
+
+{
+name:"PHẠM HOÀNG NHẬT DUY",
+review:"Học tốt, chăm ngoan.",
+scores:["8.7","8.9","9.0","9.3","8.1","8.7","8.0","8.3"]
+},
+
+{
+name:"TRẦN KHÁNH DUY",
+review:"Học tốt, chăm ngoan.",
+scores:["8.3","8.6","9.2","8.3","7.4","8.7","8.2","8.9"]
+},
+
+{
+name:"ĐẬU LÊ ĐẠT",
+review:"Học tốt, chăm ngoan.",
+scores:["7.8","8.6","9.1","7.9","8.0","7.8","8.6","8.1"]
+},
+
+{
+name:"NGUYỄN HẢI ĐÔNG",
+review:"Cần luyện thêm.",
+scores:["5.2","6.6","7.2","6.2","6.2","5.6","6.2","7.1"]
+},
+
+{
+name:"TẠ NAM ĐÔNG",
+review:"Học tốt, chăm ngoan.",
+scores:["8.1","7.9","8.5","8.7","7.8","7.9","8.2","8.8"]
+},
+
+{
+name:"NGUYỄN ĐÔSIN",
+review:"Có cố gắng.",
+scores:["7.9","8.1","8.5","8.1","7.5","7.3","7.2","8.3"]
+},
+
+{
+name:"NGUYỄN THỊ THÚY HẠNH",
+review:"Học tốt, chăm ngoan.",
+scores:["9.4","9.6","9.7","9.5","8.9","9.2","9.3","9.7"]
+},
+
+{
+name:"NGUYỄN TRỌNG HIẾU",
+review:"Cần chăm hơn.",
+scores:["6.6","6.2","7.7","7.9","6.1","6.7","7.7","7.0"]
+},
+
+{
+name:"NGUYỄN VĂN HÒA",
+review:"Có tiến bộ.",
+scores:["6.0","5.9","7.1","6.8","6.5","5.9","7.8","7.4"]
+},
+
+{
+name:"CAO LONG HOÀNG",
+review:"Cần tập trung học.",
+scores:["4.9","6.8","6.4","6.1","5.6","5.2","6.2","7.7"]
+},
+
+{
+name:"NGUYỄN HỒ HUY HOÀNG",
+review:"Cần tập trung học",
+scores:["7.2","8.7","7.8","7.7","6.6","7.2","7.4","7.8"]
+},
+
+{
+name:"PHẠM MINH HOÀNG",
+review:"Cần tập trung học.",
+scores:["5.2","7.1","6.3","6.6","5.9","5.5","7.5","7.5"]
+},
+
+{
+name:"LÊ HUY HƯNG",
+review:"Cần cố gắng.",
+scores:["6.5","7.4","7.7","6.7","6.8","6.7","8.0","8.0"]
+},
+
+{
+name:"PHẠM PHÚC GIA LÂM",
+review:"Cần cố gắng.Cần tập trung học.",
+scores:["4.6","4.3","4.5","5.0","4.1","3.7","4.8","5.6"]
+},
+
+{
+name:"CAO LÊ KHÁNH LINH",
+review:"Học khá tốt.",
+scores:["6.4","7.5","7.6","6.5","8.1","7.0","8.1","8.4"]
+},
+
+{
+name:"NGÔ KHÁNH LINH",
+review:"Cần chăm hơn.",
+scores:["4.7","6.2","5.5","6.1","5.9","5.8","6.6","4.9"]
+},
+
+{
+name:"NGUYỄN NỮ GIA LINH",
+review:"Cần chăm chỉ hơn, tập trung học.",
+scores:["x","5.5","6.0","6.7","5.3","6.7","6.9","6.9"]
+},
+
+{
+name:"NGÔ PHI LONG",
+review:"Cần chăm chỉ hơn, tập trung học.",
+scores:["5.6","6.2","6.0","5.7","5.4","5.4","7.1","7.6"]
+},
+
+{
+name:"TRẦN PHAN SAO LY",
+review:"Chăm ngoan.",
+scores:["x","7.4","8.6","8.2","7.4","8.4","7.9","9.3"]
+},
+
+{
+name:"PHAN THANH THẢO MY",
+review:"Chăm ngoan..",
+scores:["8.0","8.7","9.1","7.8","8.3","8.4","8.8","9.6"]
+},
+
+{
+name:"PHÙNG THỊ HÀ MY",
+review:"Tiếp thu nhanh.",
+scores:["6.8","8.7","8.7","8.7","8.9","7.8","8.9","9.6"]
+},
+
+{
+name:"PHẠM TRẦN KHÔI NGUYÊN",
+review:"Học tốt, chăm ngoan.",
+scores:["9.7","9.2","9.6","9.9","8.8","9.7","9.4","9.8"]
+},
+
+{
+name:"PHẠM MINH NHẬT",
+review:"Có tiến bộ nhưng cần chăm chi hơn",
+scores:["7.0","6.5","7.6","7.2","7.2","7.2","5.6","8.4"]
+},
+
+{
+name:"PHAN NGUYỄN TƯỜNG NHƯ",
+review:"Học tốt, chăm ngoan.",
+scores:["7.6","8.4","8.5","8.0","8.3","7.6","9.0","8.8"]
+},
+
+{
+name:"CAO BẢO PHÚC",
+review:"Có cố gắng.",
+scores:["7.4","5.8","6.5","6.7","6.2","6.4","5.8","8.5"]
+},
+
+{
+name:"NGUYỄN QUÝ THÔNG",
+review:"Cần tập trung hơn.",
+scores:["4.9","6.4","6.4","6.6","5.9","5.6","6.6","7.8"]
+},
+
+{
+name:"NGUYỄN NGỌC ANH THƯ",
+review:"Học tốt, chăm ngoan.",
+scores:["9.4","9.0","9.2","9.5","8.5","8.4","9.6","9.0"]
+},
+
+{
+name:"NGUYỄN THANH TÚ",
+review:"Cần cố gắng nhiều.",
+scores:["4.3","4.9","4.9","5.2","5.1","4.5","4.5","3.2"]
+}
+
+];
+
+function chonMon(mon){
+
+currentSubject = mon;
+
+document.getElementById("chonVaiTro").classList.remove("hidden");
+
+document.getElementById("subjectTitle").innerText =
+"📘 Môn " + mon;
+
+}
+
+function teacherMode(){
+
+document.getElementById("passwordBox").classList.remove("hidden");
+
+}
+
+function studentMode(){
+
+isTeacher = false;
+
+showContent();
+
+}
+
+function checkPassword(){
+
+let pass = document.getElementById("teacherPass").value;
+
+if(pass === password){
+
+isTeacher = true;
+
+showContent();
+
+}else{
+
+alert("❌ Sai mã giáo viên!");
+
+}
+
+}
+
+function showContent(){
+
+document.getElementById("content").classList.remove("hidden");
+
+if(isTeacher){
+
+document.getElementById("saveBtn").classList.remove("hidden");
+
+}
+
+loadStudents();
+
+}
+
+function loadStudents(){
+
+let table = "";
+let scoreTable = "";
+
+students.forEach((s,index)=>{
+
+table += `
+<tr>
+<td>${index+1}</td>
+<td>${s.name}</td>
+<td>
+${isTeacher
+?
+`<textarea>${s.review}</textarea>`
+:
+s.review
+}
+</td>
+</tr>
+`;
+
+scoreTable += `
+<tr>
+<td>${index+1}</td>
+<td>${s.name}</td>
+<td>${s.scores[0]}</td>
+<td>${s.scores[1]}</td>
+<td>${s.scores[2]}</td>
+<td>${s.scores[3]}</td>
+<td>${s.scores[4]}</td>
+<td>${s.scores[5]}</td>
+<td>${s.scores[6]}</td>
+<td>${s.scores[7]}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("studentTable").innerHTML = table;
+
+document.getElementById("scoreTable").innerHTML = scoreTable;
+
+}
+
+function saveData(){
+
+let textareas = document.querySelectorAll("textarea");
+
+textareas.forEach((t,i)=>{
+
+students[i].review = t.value;
+
+});
+
+alert("✅ Đã lưu đánh giá!");
+
+}
+
+</script>
+
+</body>
+</html>

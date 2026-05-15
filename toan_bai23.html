@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 23: Đại lượng tỉ lệ nghịch</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#743317,#440bef);
+    color:white;
+    text-align:center;
+}
+
+.box{
+    background:white;
+    color:black;
+    width:70%;
+    margin:60px auto;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+.back{
+    position:fixed;
+    top:15px;
+    left:15px;
+    background:#00bcd4;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.img{
+    width:200px;
+    display:block;
+    margin:20px auto;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#imgBox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+#imgBox img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+#imgBox span{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<a href="toan_hk2.html" class="back">⬅ Quay lại</a>
+
+<div class="box">
+    <h2>📘Bài 23: Đại lượng tỉ lệ nghịch</h2>
+    <h3>1. Đại lượng tỉ lệ nghịch</h3>
+    <p>• Nếu đại lượng y liên hệ với đại lượng x theo công thức y = a/x(a là một hằng số khác 0) thì ta nói y tỉ lệ nghịch với x theo hệ số tỉ lệ a.</p>
+    <h3>Chú ý:</h3>
+    <p>Nếu y tỉ lệ nghịch với x theo hệ số tỉ lệ a thì x cũng tỉ lệ nghịch với y theo hệ số tỉ lệ a và ta nói hai đại lượng x và y tỉ lệ nghịch với nhau.</p>
+    <h3>Nhận xét:</h3>
+    <p>Nếu hai đại lượng y và x tỉ lệ nghịch với nhau thì:</p>
+    <p>• Tích hai giá trị tương ứng của chúng luôn không đổi (và bằng hệ số tỉ lệ):</p>
+    <img src="hinhanh20.jpg" class="img" onclick="openImg(this)">
+    <p>• Tỉ số hai giá trị bất kì của đại lượng này bằng nghịch đảo của tỉ số hai giá trị tương ứng của đại lượng kia:</p>
+    <img src="hinhanh121.jpg" class="img" onclick="openImg(this)">
+    <h3>2. Một số bài toán về đại lượng tỉ lệ nghịch</h3>
+    <p>Để giải toán về đại lượng tỉ lệ nghịch, ta cần nhận biết được hai đại lượng tỉ lệ nghịch trong bài toán. Từ đó ta có thể lập các tỉ số bằng nhau và dựa vào tính chất của dãy tỉ số bằng nhau để tìm các yếu tố chưa biết.</p>
+    <div id="imgBox" onclick="closeImg()">
+    <span>✖</span>
+    <img id="bigImg">
+</div>
+
+<script>
+function openImg(img){
+    document.getElementById("imgBox").style.display = "flex";
+    document.getElementById("bigImg").src = img.src;
+}
+
+function closeImg(){
+    document.getElementById("imgBox").style.display = "none";
+}
+</script>
+</body>
+</html>
