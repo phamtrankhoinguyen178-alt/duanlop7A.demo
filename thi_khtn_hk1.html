@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz KHTN HK1</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#43cea2,#185a9d);
+}
+
+.container{
+width:700px;
+background:white;
+margin:50px auto;
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+text-align:center;
+animation:fadeIn 1s;
+}
+
+.title{
+font-size:28px;
+font-weight:bold;
+margin-bottom:20px;
+color:#0b2f6b;
+}
+
+.btn{
+display:block;
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+.start{
+background:#4CAF50;
+color:white;
+}
+
+.submit{
+background:#FF9800;
+color:white;
+}
+
+.cancel{
+background:#F44336;
+color:white;
+}
+
+.home{
+background:#2196F3;
+color:white;
+}
+
+.btn:hover{
+transform:scale(1.05);
+opacity:.9;
+}
+
+.question{
+text-align:left;
+margin-bottom:25px;
+padding-bottom:10px;
+border-bottom:none;
+}
+
+.question p{
+font-size:20px;
+font-weight:bold;
+margin-bottom:12px;
+color:#0b2f6b;
+}
+
+label{
+display:block;
+font-size:24px;
+margin:8px 0;
+cursor:pointer;
+}
+
+input[type="radio"]{
+transform:scale(1.2);
+margin-right:10px;
+}
+
+.correct{
+color:green;
+font-size:22px;
+}
+
+.wrong{
+color:red;
+font-size:22px;
+}
+
+#timer{
+font-size:26px;
+font-weight:bold;
+color:#009688;
+margin-bottom:20px;
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="home" class="container">
+
+<div class="title">
+🧪 QUIZ KHOA HỌC TỰ NHIÊN 7 - HK1
+</div>
+
+<button class="btn start" onclick="startQuiz()">
+🚀 Bắt đầu
+</button>
+
+<button class="btn home" onclick="goHome()">
+⬅ Trang chủ
+</button>
+
+</div>
+
+<div id="quizPage" class="container" style="display:none;">
+
+<div class="title">
+📝 Bài kiểm tra
+</div>
+
+<div id="timer">
+⏱ 30:00
+</div>
+
+<div id="quiz">
+
+</div>
+
+<button class="btn submit" onclick="submitQuiz()">
+Nộp bài
+</button>
+
+<button class="btn cancel" onclick="cancelQuiz()">
+Hủy bài
+</button>
+
+</div>
+
+<div id="resultPage" class="container" style="display:none;">
+
+<div class="title">
+🎯 Kết quả
+</div>
+
+<div id="score">
+
+</div>
+
+<div id="answers">
+
+</div>
+
+<button class="btn home" onclick="goHome()">
+Trang chủ
+</button>
+
+</div>
+
+<script>
+
+const bank = [
+
+{q:"Đơn vị đo chiều dài trong hệ SI là:",a:["cm","m","km","mm"],correct:1},
+
+{q:"Đơn vị đo khối lượng trong hệ SI là:",a:["g","kg","mg","tấn"],correct:1},
+
+{q:"Dụng cụ dùng để đo thể tích chất lỏng là:",a:["Cân","Ống đong","Thước","Đồng hồ"],correct:1},
+
+{q:"Đơn vị đo thời gian trong hệ SI là:",a:["Giờ","Phút","Giây","Ngày"],correct:2},
+
+{q:"Để đo nhiệt độ người ta dùng:",a:["Cân","Thước","Nhiệt kế","Ống đong"],correct:2},
+
+{q:"Ba trạng thái cơ bản của vật chất là:",a:["Rắn, lỏng, khí","Rắn, hơi, plasma","Lỏng, khí, nước","Đá, nước, hơi"],correct:0},
+
+{q:"Nước đá nóng chảy ở:",a:["0°C","50°C","100°C","-10°C"],correct:0},
+
+{q:"Nước sôi ở điều kiện thường là:",a:["80°C","90°C","100°C","120°C"],correct:2},
+
+{q:"Nguyên tử gồm:",a:["Hạt nhân và electron","Proton và neutron","Electron và ion","Phân tử"],correct:0},
+
+{q:"Hạt mang điện tích âm là:",a:["Electron","Proton","Neutron","Hạt nhân"],correct:0},
+
+{q:"Hạt mang điện tích dương là:",a:["Electron","Proton","Neutron","Nguyên tử"],correct:1},
+
+{q:"Hạt không mang điện là:",a:["Electron","Proton","Neutron","Ion"],correct:2},
+
+{q:"Nguyên tử trung hòa điện khi:",a:["Số proton = số electron","Số proton > số electron","Số proton < số electron","Không có electron"],correct:0},
+
+{q:"Phân tử là:",a:["Hạt đại diện cho chất","Hạt nhân nguyên tử","Electron","Proton"],correct:0},
+
+{q:"Khí cần cho sự quang hợp là:",a:["Oxi","Nitơ","Cacbon đioxit","Hiđro"],correct:2},
+
+{q:"Quang hợp diễn ra chủ yếu ở:",a:["Rễ","Thân","Lá","Hoa"],correct:2},
+
+{q:"Sản phẩm của quang hợp là:",a:["Oxi và chất hữu cơ","Khí cacbon đioxit","Nước","Muối khoáng"],correct:0},
+
+{q:"Hô hấp của thực vật cần:",a:["Oxi","Ánh sáng","Đất","Muối"],correct:0},
+
+{q:"Bộ phận hút nước và muối khoáng là:",a:["Rễ","Lá","Hoa","Quả"],correct:0},
+
+{q:"Mạch gỗ vận chuyển:",a:["Nước và muối khoáng","Chất hữu cơ","Không khí","Nhựa cây"],correct:0},
+
+{q:"Mạch rây vận chuyển:",a:["Chất hữu cơ","Nước","Muối khoáng","Oxi"],correct:0},
+
+{q:"Cơ quan hô hấp của cá là:",a:["Phổi","Mang","Da","Khí quản"],correct:1},
+
+{q:"Ếch thuộc lớp:",a:["Cá","Lưỡng cư","Bò sát","Chim"],correct:1},
+
+{q:"Động vật có xương sống là:",a:["Giun đất","Cá chép","Sứa","Ốc sên"],correct:1},
+
+{q:"Con người thuộc lớp:",a:["Thú","Chim","Cá","Lưỡng cư"],correct:0},
+
+{q:"Nguồn năng lượng chủ yếu của Trái Đất là:",a:["Mặt Trăng","Mặt Trời","Gió","Nước"],correct:1},
+
+{q:"Hiện tượng ngày và đêm do:",a:["Trái Đất quay quanh Mặt Trời","Trái Đất tự quay quanh trục","Mặt Trăng quay quanh Trái Đất","Mặt Trời quay quanh Trái Đất"],correct:1},
+
+{q:"Hành tinh gần Mặt Trời nhất là:",a:["Sao Kim","Sao Thủy","Trái Đất","Sao Hỏa"],correct:1},
+
+{q:"Hành tinh chúng ta đang sống là:",a:["Sao Hỏa","Sao Kim","Trái Đất","Sao Mộc"],correct:2},
+
+{q:"Trái Đất có dạng gần giống:",a:["Hình lập phương","Hình cầu","Hình nón","Hình trụ"],correct:1},
+{q:"Lực là:",a:["Sự đẩy hoặc kéo","Một chất","Một vật","Một năng lượng"],correct:0},
+
+{q:"Đơn vị đo lực là:",a:["kg","N","m","s"],correct:1},
+
+{q:"Dụng cụ đo lực là:",a:["Thước","Lực kế","Cân","Nhiệt kế"],correct:1},
+
+{q:"Trọng lực có phương:",a:["Nằm ngang","Thẳng đứng","Xiên","Bất kỳ"],correct:1},
+
+{q:"Trọng lực có chiều:",a:["Từ dưới lên","Từ trên xuống","Sang trái","Sang phải"],correct:1},
+
+{q:"Ma sát xuất hiện khi:",a:["Các vật tiếp xúc nhau","Vật đứng yên","Có ánh sáng","Có nước"],correct:0},
+
+{q:"Lực ma sát có tác dụng:",a:["Cản trở chuyển động","Làm vật nóng lên","Giúp đi lại","Cả A, B và C"],correct:3},
+
+{q:"Khi đạp xe, lực giúp xe chuyển động là:",a:["Lực ma sát","Lực đẩy của chân","Trọng lực","Lực hút"],correct:1},
+
+{q:"Âm thanh được tạo ra khi:",a:["Vật dao động","Vật đứng yên","Có ánh sáng","Có nước"],correct:0},
+
+{q:"Âm truyền được trong:",a:["Chất rắn","Chất lỏng","Chất khí","Cả ba môi trường trên"],correct:3},
+
+{q:"Âm không truyền được trong:",a:["Không khí","Nước","Chân không","Kim loại"],correct:2},
+
+{q:"Tai người nghe được âm nhờ:",a:["Tai ngoài","Màng nhĩ","Não","Cả ba bộ phận phối hợp"],correct:3},
+
+{q:"Nguồn sáng là:",a:["Vật tự phát ra ánh sáng","Vật phản xạ ánh sáng","Mọi vật","Không vật nào"],correct:0},
+
+{q:"Mặt Trời là:",a:["Nguồn sáng","Vật sáng","Cả hai","Không phải"],correct:2},
+
+{q:"Mặt Trăng là:",a:["Nguồn sáng","Vật sáng","Cả hai","Không có ánh sáng"],correct:1},
+
+{q:"Ánh sáng truyền theo:",a:["Đường cong","Đường gấp khúc","Đường thẳng","Đường tròn"],correct:2},
+
+{q:"Bóng tối được tạo ra khi:",a:["Có vật cản ánh sáng","Có mưa","Có gió","Có âm thanh"],correct:0},
+
+{q:"Mắt nhìn thấy vật vì:",a:["Vật phát ra ánh sáng hoặc hắt ánh sáng vào mắt","Mắt phát sáng","Có âm thanh","Có nhiệt"],correct:0},
+
+{q:"Hiện tượng phản xạ ánh sáng xảy ra khi:",a:["Ánh sáng gặp gương","Ánh sáng gặp nước","Ánh sáng gặp kính","Tất cả đều đúng"],correct:3},
+
+{q:"Nguồn nước ngọt chủ yếu trên Trái Đất là:",a:["Sông, hồ và nước ngầm","Biển","Đại dương","Ao"],correct:0},
+
+{q:"Thành phần chiếm nhiều nhất trong không khí là:",a:["Oxi","Nitơ","Cacbon đioxit","Hơi nước"],correct:1},
+
+{q:"Khí cần cho sự hô hấp của con người là:",a:["Nitơ","Oxi","Hiđro","Cacbon đioxit"],correct:1},
+
+{q:"Khí do con người thải ra khi hô hấp là:",a:["Oxi","Nitơ","Cacbon đioxit","Hiđro"],correct:2},
+
+{q:"Biện pháp bảo vệ môi trường là:",a:["Trồng cây xanh","Xả rác bừa bãi","Đốt rừng","Khai thác quá mức"],correct:0},
+
+{q:"Rác thải nhựa gây:",a:["Ô nhiễm môi trường","Tăng độ phì đất","Làm sạch nước","Không ảnh hưởng"],correct:0},
+
+{q:"Nguồn năng lượng tái tạo là:",a:["Than đá","Dầu mỏ","Năng lượng Mặt Trời","Khí tự nhiên"],correct:2},
+
+{q:"Loại năng lượng không tái tạo là:",a:["Gió","Mặt Trời","Than đá","Nước"],correct:2},
+
+{q:"Để tiết kiệm điện nên:",a:["Tắt thiết bị khi không dùng","Bật đèn cả ngày","Mở điều hòa khi không có người","Không tắt quạt"],correct:0},
+
+{q:"Hiện tượng biến đổi khí hậu chủ yếu do:",a:["Khí nhà kính tăng","Có nhiều cây xanh","Có nhiều mưa","Có nhiều sông"],correct:0},
+
+{q:"Một hành động bảo vệ tài nguyên thiên nhiên là:",a:["Khai thác hợp lí","Chặt phá rừng","Săn bắt động vật quý hiếm","Đổ rác xuống sông"],correct:0},
+{q:"Hệ Mặt Trời có trung tâm là:",a:["Trái Đất","Mặt Trời","Mặt Trăng","Sao Hỏa"],correct:1},
+
+{q:"Vệ tinh tự nhiên của Trái Đất là:",a:["Sao Kim","Mặt Trăng","Sao Hỏa","Sao Thủy"],correct:1},
+
+{q:"Trái Đất quay quanh Mặt Trời hết:",a:["24 giờ","30 ngày","365 ngày","12 giờ"],correct:2},
+
+{q:"Trái Đất tự quay quanh trục hết:",a:["12 giờ","24 giờ","30 ngày","365 ngày"],correct:1},
+
+{q:"Nguyên nhân tạo ra bốn mùa là:",a:["Trái Đất tự quay","Trái Đất quay quanh Mặt Trời và trục nghiêng","Mặt Trời quay","Mặt Trăng quay"],correct:1},
+
+{q:"Hiện tượng nhật thực xảy ra khi:",a:["Mặt Trăng nằm giữa Mặt Trời và Trái Đất","Trái Đất nằm giữa Mặt Trời và Mặt Trăng","Mặt Trời nằm giữa","Không đáp án nào"],correct:0},
+
+{q:"Hiện tượng nguyệt thực xảy ra khi:",a:["Mặt Trăng nằm giữa Mặt Trời và Trái Đất","Trái Đất nằm giữa Mặt Trời và Mặt Trăng","Mặt Trời nằm giữa","Không đáp án nào"],correct:1},
+
+{q:"Cơ quan giúp cây quang hợp chủ yếu là:",a:["Rễ","Thân","Lá","Hoa"],correct:2},
+
+{q:"Lá cây có màu xanh do chứa:",a:["Tinh bột","Diệp lục","Nước","Protein"],correct:1},
+
+{q:"Khí được thải ra trong quá trình quang hợp là:",a:["Oxi","Nitơ","Hiđro","Cacbon đioxit"],correct:0},
+
+{q:"Thực vật hô hấp vào:",a:["Ban ngày","Ban đêm","Cả ngày và đêm","Chỉ buổi sáng"],correct:2},
+
+{q:"Con đường vận chuyển nước trong cây là:",a:["Mạch rây","Mạch gỗ","Lá","Hoa"],correct:1},
+
+{q:"Động vật có xương sống gồm:",a:["Cá, lưỡng cư, bò sát, chim, thú","Giun, sứa","Côn trùng","Thân mềm"],correct:0},
+
+{q:"Động vật không xương sống chiếm:",a:["Ít nhất","Nhiều nhất","Bằng nhau","Không xác định"],correct:1},
+
+{q:"Cá hô hấp bằng:",a:["Phổi","Mang","Da","Khí quản"],correct:1},
+
+{q:"Chim hô hấp bằng:",a:["Mang","Da","Phổi","Vây"],correct:2},
+
+{q:"Động vật có vú còn gọi là:",a:["Lớp thú","Lớp chim","Lớp cá","Lớp bò sát"],correct:0},
+
+{q:"Con người thuộc nhóm:",a:["Động vật không xương sống","Động vật có xương sống","Thực vật","Vi khuẩn"],correct:1},
+
+{q:"Để bảo vệ đa dạng sinh học cần:",a:["Chặt phá rừng","Săn bắt động vật quý hiếm","Bảo vệ môi trường sống","Đốt rừng"],correct:2},
+
+{q:"Việc làm góp phần bảo vệ nguồn nước là:",a:["Đổ rác xuống sông","Xử lí nước thải","Xả hóa chất","Khai thác cát trái phép"],correct:1},
+
+{q:"Không khí bị ô nhiễm khi:",a:["Có nhiều cây xanh","Có nhiều khói bụi","Có mưa","Có gió"],correct:1},
+
+{q:"Hiệu ứng nhà kính làm:",a:["Trái Đất lạnh hơn","Trái Đất nóng lên","Không thay đổi","Tăng mưa đá"],correct:1},
+
+{q:"Khí gây hiệu ứng nhà kính chủ yếu là:",a:["Oxi","Nitơ","Cacbon đioxit","Hiđro"],correct:2},
+
+{q:"Để giảm ô nhiễm môi trường cần:",a:["Tăng trồng cây","Đốt rác","Xả rác bừa bãi","Chặt rừng"],correct:0},
+
+{q:"Nguồn năng lượng sạch là:",a:["Than đá","Dầu mỏ","Năng lượng gió","Khí đốt"],correct:2},
+
+{q:"Biện pháp tiết kiệm nước là:",a:["Để vòi nước chảy liên tục","Khóa vòi khi không sử dụng","Rửa xe bằng vòi lớn","Xả nước thường xuyên"],correct:1},
+
+{q:"Một ví dụ về biến đổi vật lí là:",a:["Đốt giấy","Nước đá tan","Sắt gỉ","Gỗ cháy"],correct:1},
+
+{q:"Một ví dụ về biến đổi hóa học là:",a:["Nước sôi","Đá tan","Sắt bị gỉ","Đường tan"],correct:2},
+
+{q:"Trong các chất sau, chất nào là chất tinh khiết?",a:["Nước muối","Không khí","Nước cất","Nước đường"],correct:2},
+
+{q:"Chất nào sau đây là hỗn hợp?",a:["Không khí","Nước cất","Oxi","Hiđro"],correct:0},
+
+{q:"Dấu hiệu nhận biết phản ứng hóa học là:",a:["Có chất mới tạo thành","Chỉ thay đổi hình dạng","Chỉ thay đổi kích thước","Không có sự thay đổi"],correct:0},
+
+{q:"Ví dụ nào sau đây là biến đổi hóa học?",a:["Giấy bị đốt cháy","Nước đá tan","Đường hòa tan trong nước","Cắt giấy"],correct:0},
+
+{q:"Ví dụ nào sau đây là biến đổi vật lí?",a:["Nước bay hơi","Sắt bị gỉ","Gỗ cháy","Đốt nến"],correct:0},
+
+{q:"Cây xanh giúp:",a:["Cung cấp oxi","Hấp thụ cacbon đioxit","Làm sạch không khí","Cả ba đáp án trên"],correct:3},
+
+{q:"Biện pháp tốt nhất để bảo vệ môi trường là:",a:["Trồng nhiều cây xanh","Xả rác đúng nơi quy định","Tiết kiệm điện, nước","Tất cả các đáp án trên"],correct:3}
+];
+
+let questions = [];
+let timeLeft = 1800;
+let interval;
+
+function startQuiz(){
+
+document.getElementById("home").style.display="none";
+document.getElementById("quizPage").style.display="block";
+document.getElementById("resultPage").style.display="none";
+
+questions=[...bank]
+.sort(()=>0.5-Math.random())
+.slice(0,20);
+
+loadQuiz();
+
+timeLeft=1800;
+
+document.getElementById("timer").style.color="#009688";
+document.getElementById("timer").innerText="⏱ 30:00";
+
+clearInterval(interval);
+
+interval=setInterval(()=>{
+
+timeLeft--;
+
+let m=Math.floor(timeLeft/60);
+let s=timeLeft%60;
+
+document.getElementById("timer").innerText=
+`⏱ ${m}:${s.toString().padStart(2,'0')}`;
+
+if(timeLeft<=60){
+document.getElementById("timer").style.color="red";
+}
+
+if(timeLeft<=0){
+clearInterval(interval);
+alert("⏰ Hết thời gian!");
+submitQuiz();
+}
+
+},1000);
+
+}
+
+function loadQuiz(){
+
+let html="";
+
+questions.forEach((q,i)=>{
+
+html+=`
+<div class="question">
+<p><b>${i+1}. ${q.q}</b></p>
+`;
+
+q.a.forEach((c,j)=>{
+
+html+=`
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${c}
+</label><br>
+`;
+
+});
+
+html+="</div>";
+
+});
+
+document.getElementById("quiz").innerHTML=html;
+
+}
+
+function submitQuiz(){
+
+clearInterval(interval);
+
+let score=0;
+let html="";
+
+questions.forEach((q,i)=>{
+
+let ans=document.querySelector(`input[name="q${i}"]:checked`);
+
+let user=ans ? parseInt(ans.value) : -1;
+
+if(user===q.correct){
+
+score++;
+
+html+=`
+<p class="correct">
+✅ Câu ${i+1}: Đúng
+</p>
+`;
+
+}else{
+
+html+=`
+<p class="wrong">
+❌ Câu ${i+1}: Sai
+<br>
+Đáp án đúng:
+<b>${q.a[q.correct]}</b>
+</p>
+`;
+
+}
+
+});
+
+document.getElementById("quizPage").style.display="none";
+document.getElementById("resultPage").style.display="block";
+
+document.getElementById("score").innerHTML=
+`<h2>Điểm: ${score}/20</h2>`;
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+function cancelQuiz(){
+
+clearInterval(interval);
+
+if(confirm("Bạn có chắc muốn hủy bài làm?")){
+
+window.location.href="index.html";
+
+}
+
+}
+
+function goHome(){
+
+clearInterval(interval);
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

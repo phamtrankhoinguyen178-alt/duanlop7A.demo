@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz KHTN 7 HK2</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#43cea2,#185a9d);
+}
+
+.container{
+width:700px;
+background:white;
+margin:40px auto;
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+text-align:center;
+animation:fadeIn 1s;
+}
+
+.title{
+font-size:32px;
+font-weight:bold;
+margin-bottom:20px;
+color:#0b2f6b;
+}
+
+.btn{
+display:block;
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+.start{
+background:#4CAF50;
+color:white;
+}
+
+.submit{
+background:#FF9800;
+color:white;
+}
+
+.cancel{
+background:#F44336;
+color:white;
+}
+
+.home{
+background:#2196F3;
+color:white;
+}
+
+.btn:hover{
+transform:scale(1.05);
+opacity:.9;
+}
+
+.question{
+text-align:left;
+margin-bottom:30px;
+padding-bottom:10px;
+border-bottom:none;
+}
+
+.question p{
+font-size:30px;
+font-weight:bold;
+color:#0b2f6b;
+margin-bottom:12px;
+}
+
+label{
+display:block;
+font-size:24px;
+margin:10px 0;
+cursor:pointer;
+}
+
+input[type="radio"]{
+transform:scale(1.3);
+margin-right:10px;
+}
+
+.correct{
+color:green;
+font-size:22px;
+}
+
+.wrong{
+color:red;
+font-size:22px;
+}
+
+#timer{
+font-size:28px;
+font-weight:bold;
+color:#009688;
+margin-bottom:20px;
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="home" class="container">
+
+<div class="title">
+🧪 QUIZ KHOA HỌC TỰ NHIÊN 7 - HK2
+</div>
+
+<button class="btn start" onclick="startQuiz()">
+🚀 Bắt đầu
+</button>
+
+<button class="btn home" onclick="goHome()">
+⬅ Trang chủ
+</button>
+
+</div>
+
+<div id="quizPage" class="container" style="display:none;">
+
+<div class="title">
+📝 Bài kiểm tra
+</div>
+
+<div id="timer">
+⏱ 30:00
+</div>
+
+<div id="quiz">
+
+</div>
+
+<button class="btn submit" onclick="submitQuiz()">
+Nộp bài
+</button>
+
+<button class="btn cancel" onclick="cancelQuiz()">
+Hủy bài
+</button>
+
+</div>
+
+<div id="resultPage" class="container" style="display:none;">
+
+<div class="title">
+🎯 Kết quả
+</div>
+
+<div id="score">
+
+</div>
+
+<div id="answers">
+
+</div>
+
+<button class="btn home" onclick="goHome()">
+Trang chủ
+</button>
+
+</div>
+
+<script>
+
+const bank = [
+
+{q:"Nam châm có khả năng:",a:[
+"Hút mọi vật",
+"Hút các vật bằng sắt, thép, niken, coban",
+"Hút gỗ",
+"Hút nhựa"
+],correct:1},
+
+{q:"Hai cực cùng tên của nam châm thì:",a:[
+"Hút nhau",
+"Đẩy nhau",
+"Không tác dụng",
+"Dính vào nhau"
+],correct:1},
+
+{q:"Hai cực khác tên của nam châm thì:",a:[
+"Đẩy nhau",
+"Hút nhau",
+"Không tác dụng",
+"Đứng yên"
+],correct:1},
+
+{q:"Kim la bàn luôn chỉ theo hướng:",a:[
+"Đông - Tây",
+"Bắc - Nam",
+"Nam - Tây",
+"Đông - Bắc"
+],correct:1},
+
+{q:"Đơn vị đo cường độ dòng điện là:",a:[
+"Vôn",
+"Oát",
+"Ampe",
+"Jun"
+],correct:2},
+
+{q:"Dụng cụ đo cường độ dòng điện là:",a:[
+"Vôn kế",
+"Ampe kế",
+"Nhiệt kế",
+"Lực kế"
+],correct:1},
+
+{q:"Đơn vị đo hiệu điện thế là:",a:[
+"Ampe",
+"Vôn",
+"Oát",
+"Jun"
+],correct:1},
+
+{q:"Dụng cụ đo hiệu điện thế là:",a:[
+"Ampe kế",
+"Vôn kế",
+"Đồng hồ bấm giây",
+"Cân"
+],correct:1},
+
+{q:"Nguồn điện có tác dụng:",a:[
+"Cung cấp dòng điện",
+"Tạo ánh sáng",
+"Tạo nhiệt",
+"Tạo âm thanh"
+],correct:0},
+
+{q:"Vật dẫn điện là:",a:[
+"Nhựa",
+"Cao su",
+"Đồng",
+"Gỗ khô"
+],correct:2},
+
+{q:"Vật cách điện là:",a:[
+"Đồng",
+"Nhôm",
+"Nhựa",
+"Sắt"
+],correct:2},
+
+{q:"Dòng điện chỉ chạy khi:",a:[
+"Mạch điện kín",
+"Mạch điện hở",
+"Không có nguồn điện",
+"Không có dây dẫn"
+],correct:0},
+
+{q:"Thiết bị dùng để đóng, ngắt mạch điện là:",a:[
+"Công tắc",
+"Bóng đèn",
+"Pin",
+"Dây dẫn"
+],correct:0},
+
+{q:"Pin là:",a:[
+"Nguồn điện",
+"Vật dẫn điện",
+"Vật cách điện",
+"Thiết bị tiêu thụ điện"
+],correct:0},
+
+{q:"Bóng đèn điện là:",a:[
+"Nguồn điện",
+"Thiết bị tiêu thụ điện",
+"Dây dẫn",
+"Công tắc"
+],correct:1},
+
+{q:"Để tiết kiệm điện cần:",a:[
+"Tắt thiết bị khi không sử dụng",
+"Bật đèn cả ngày",
+"Cắm sạc liên tục",
+"Mở quạt khi không có người"
+],correct:0},
+
+{q:"Không nên dùng tay ướt để:",a:[
+"Cầm sách",
+"Chạm vào thiết bị điện",
+"Viết bài",
+"Cầm bút"
+],correct:1},
+
+{q:"Biện pháp an toàn khi dùng điện là:",a:[
+"Dùng dây điện hở",
+"Chạm vào ổ điện",
+"Ngắt nguồn trước khi sửa chữa",
+"Dùng tay ướt cắm điện"
+],correct:2},
+
+{q:"Hiện tượng nhiễm điện thường xảy ra khi:",a:[
+"Cọ xát các vật",
+"Đun nóng vật",
+"Làm lạnh vật",
+"Chiếu sáng vật"
+],correct:0},
+
+{q:"Vật bị nhiễm điện có khả năng:",a:[
+"Hút các vật nhẹ",
+"Tan chảy",
+"Phát sáng",
+"Tự chuyển động"
+],correct:0},
+
+{q:"Nam châm có hai cực gọi là:",a:[
+"Cực Đông và Tây",
+"Cực Bắc và Nam",
+"Cực Trái và Phải",
+"Cực Trên và Dưới"
+],correct:1},
+
+{q:"Trái Đất hoạt động giống như một:",a:[
+"Pin điện",
+"Nam châm khổng lồ",
+"Bóng đèn",
+"Ắc quy"
+],correct:1},
+
+{q:"Dòng điện trong kim loại là dòng chuyển dời của:",a:[
+"Electron",
+"Proton",
+"Neutron",
+"Phân tử"
+],correct:0},
+
+{q:"Đơn vị của công suất điện là:",a:[
+"Oát",
+"Jun",
+"Vôn",
+"Ampe"
+],correct:0},
+
+{q:"Kí hiệu của đơn vị vôn là:",a:[
+"A",
+"V",
+"W",
+"J"
+],correct:1},
+
+{q:"Kí hiệu của đơn vị ampe là:",a:[
+"A",
+"V",
+"W",
+"J"
+],correct:0},
+
+{q:"Nguồn điện phổ biến trong gia đình là:",a:[
+"Pin",
+"Ắc quy",
+"Điện lưới",
+"Nam châm"
+],correct:2},
+
+{q:"Thiết bị nào sau đây sử dụng điện?",a:[
+"Quạt điện",
+"Bàn học",
+"Thước kẻ",
+"Sách giáo khoa"
+],correct:0},
+
+{q:"Khi phát hiện dây điện bị đứt cần:",a:[
+"Lại gần xem",
+"Báo cho người lớn",
+"Tự nối dây",
+"Cầm thử"
+],correct:1},
+
+{q:"Điện năng được biến đổi thành ánh sáng trong:",a:[
+"Bóng đèn",
+"Ổ cắm",
+"Công tắc",
+"Dây điện"
+],correct:0},
+{q:"Dòng điện có thể gây ra tác dụng:",a:[
+"Nhiệt",
+"Từ",
+"Phát sáng",
+"Cả ba đáp án trên"
+],correct:3},
+
+{q:"Thiết bị bảo vệ mạch điện trong gia đình là:",a:[
+"Cầu chì",
+"Pin",
+"Ampe kế",
+"Vôn kế"
+],correct:0},
+
+{q:"Khi cầu chì bị đứt cần:",a:[
+"Thay cầu chì đúng loại",
+"Dùng dây đồng thay thế",
+"Nối tạm bằng dây sắt",
+"Không cần thay"
+],correct:0},
+
+{q:"Vật liệu nào dẫn điện tốt?",a:[
+"Đồng",
+"Gỗ",
+"Nhựa",
+"Cao su"
+],correct:0},
+
+{q:"Vật liệu nào cách điện tốt?",a:[
+"Đồng",
+"Nhôm",
+"Nhựa",
+"Sắt"
+],correct:2},
+
+{q:"Điện năng được biến đổi thành nhiệt năng trong:",a:[
+"Bếp điện",
+"Quạt điện",
+"Tivi",
+"Radio"
+],correct:0},
+
+{q:"Điện năng được biến đổi thành cơ năng trong:",a:[
+"Quạt điện",
+"Bóng đèn",
+"Nồi cơm điện",
+"Bàn là"
+],correct:0},
+
+{q:"Quạt điện hoạt động nhờ:",a:[
+"Động cơ điện",
+"Nam châm vĩnh cửu",
+"Nhiệt năng",
+"Ánh sáng"
+],correct:0},
+
+{q:"Bóng đèn LED có ưu điểm:",a:[
+"Tiết kiệm điện",
+"Tỏa nhiều nhiệt",
+"Tiêu thụ điện lớn",
+"Dễ cháy"
+],correct:0},
+
+{q:"Khi sử dụng điện cần:",a:[
+"Tuân thủ quy tắc an toàn",
+"Chạm tay vào dây điện hở",
+"Tự sửa điện khi không biết",
+"Cắm quá nhiều thiết bị vào một ổ"
+],correct:0},
+
+{q:"Môi trường sống của sinh vật là:",a:[
+"Nơi sinh vật sống",
+"Nơi có nước",
+"Nơi có ánh sáng",
+"Nơi có không khí"
+],correct:0},
+
+{q:"Các yếu tố vô sinh gồm:",a:[
+"Ánh sáng, nước, nhiệt độ",
+"Động vật",
+"Thực vật",
+"Vi sinh vật"
+],correct:0},
+
+{q:"Các yếu tố hữu sinh gồm:",a:[
+"Động vật và thực vật",
+"Nước",
+"Không khí",
+"Ánh sáng"
+],correct:0},
+
+{q:"Quan hệ giữa ong và hoa là:",a:[
+"Cộng sinh",
+"Cạnh tranh",
+"Kí sinh",
+"Đối địch"
+],correct:0},
+
+{q:"Chuỗi thức ăn bắt đầu từ:",a:[
+"Sinh vật sản xuất",
+"Động vật ăn thịt",
+"Con người",
+"Vi khuẩn"
+],correct:0},
+
+{q:"Sinh vật sản xuất chủ yếu là:",a:[
+"Thực vật",
+"Động vật",
+"Nấm",
+"Vi khuẩn"
+],correct:0},
+
+{q:"Động vật ăn cỏ là:",a:[
+"Thỏ",
+"Hổ",
+"Đại bàng",
+"Rắn"
+],correct:0},
+
+{q:"Động vật ăn thịt là:",a:[
+"Hươu",
+"Trâu",
+"Hổ",
+"Dê"
+],correct:2},
+
+{q:"Vi sinh vật phân giải có vai trò:",a:[
+"Phân hủy xác sinh vật",
+"Tạo ánh sáng",
+"Tạo gió",
+"Hút nước"
+],correct:0},
+
+{q:"Hệ sinh thái gồm:",a:[
+"Sinh vật và môi trường sống",
+"Chỉ động vật",
+"Chỉ thực vật",
+"Chỉ đất"
+],correct:0},
+
+{q:"Rừng có vai trò:",a:[
+"Bảo vệ đất và điều hòa khí hậu",
+"Gây ô nhiễm",
+"Làm tăng lũ lụt",
+"Không có vai trò"
+],correct:0},
+
+{q:"Đa dạng sinh học là:",a:[
+"Sự phong phú của sinh vật",
+"Số lượng con người",
+"Số lượng xe cộ",
+"Số lượng nhà cửa"
+],correct:0},
+
+{q:"Một nguyên nhân làm giảm đa dạng sinh học là:",a:[
+"Chặt phá rừng",
+"Trồng cây",
+"Bảo vệ động vật",
+"Tiết kiệm tài nguyên"
+],correct:0},
+
+{q:"Biện pháp bảo vệ đa dạng sinh học là:",a:[
+"Không săn bắt động vật quý hiếm",
+"Đốt rừng",
+"Xả rác",
+"Khai thác quá mức"
+],correct:0},
+
+{q:"Nguồn tài nguyên có thể tái tạo là:",a:[
+"Rừng",
+"Than đá",
+"Dầu mỏ",
+"Khí tự nhiên"
+],correct:0},
+
+{q:"Nguồn tài nguyên không tái tạo là:",a:[
+"Than đá",
+"Gió",
+"Mặt Trời",
+"Nước"
+],correct:0},
+
+{q:"Hiện tượng ô nhiễm môi trường gây:",a:[
+"Ảnh hưởng xấu đến sức khỏe",
+"Tăng đa dạng sinh học",
+"Làm sạch không khí",
+"Không ảnh hưởng"
+],correct:0},
+
+{q:"Để giảm rác thải nhựa cần:",a:[
+"Tái sử dụng và tái chế",
+"Xả rác bừa bãi",
+"Đốt rác ngoài trời",
+"Dùng nhiều túi nilon"
+],correct:0},
+
+{q:"Biện pháp tiết kiệm tài nguyên là:",a:[
+"Sử dụng hợp lí",
+"Khai thác lãng phí",
+"Đốt rừng",
+"Xả chất thải"
+],correct:0},
+
+{q:"Bảo vệ môi trường là trách nhiệm của:",a:[
+"Mọi người",
+"Chỉ học sinh",
+"Chỉ người lớn",
+"Chỉ nhà nước"
+],correct:0},
+
+{q:"Biến đổi khí hậu chủ yếu do:",a:[
+"Khí nhà kính tăng",
+"Có nhiều cây xanh",
+"Mưa nhiều",
+"Gió mạnh"
+],correct:0},
+
+{q:"Khí gây hiệu ứng nhà kính chủ yếu là:",a:[
+"Oxi",
+"Nitơ",
+"Cacbon đioxit",
+"Hiđro"
+],correct:2},
+
+{q:"Để giảm ô nhiễm không khí cần:",a:[
+"Trồng nhiều cây xanh",
+"Đốt nhiều rác",
+"Chặt phá rừng",
+"Dùng nhiều than đá"
+],correct:0},
+
+{q:"Loại rác có thể tái chế là:",a:[
+"Chai nhựa",
+"Thức ăn thừa",
+"Lá cây khô",
+"Vỏ trái cây"
+],correct:0},
+
+{q:"Hành động bảo vệ nguồn nước là:",a:[
+"Không xả rác xuống sông",
+"Đổ hóa chất xuống ao",
+"Vứt pin xuống suối",
+"Xả nước thải chưa xử lí"
+],correct:0},
+
+{q:"Năng lượng Mặt Trời là:",a:[
+"Năng lượng tái tạo",
+"Năng lượng không tái tạo",
+"Năng lượng hóa thạch",
+"Không phải năng lượng"
+],correct:0},
+
+{q:"Năng lượng gió là:",a:[
+"Năng lượng tái tạo",
+"Năng lượng hóa thạch",
+"Năng lượng hạt nhân",
+"Năng lượng không tái tạo"
+],correct:0},
+
+{q:"Than đá là:",a:[
+"Năng lượng tái tạo",
+"Năng lượng không tái tạo",
+"Năng lượng sạch",
+"Năng lượng gió"
+],correct:1},
+
+{q:"Dầu mỏ thuộc loại:",a:[
+"Tài nguyên tái tạo",
+"Tài nguyên không tái tạo",
+"Nguồn nước",
+"Khoáng sản vô hạn"
+],correct:1},
+
+{q:"Khi thấy cháy do điện cần:",a:[
+"Ngắt nguồn điện trước",
+"Dùng nước dập ngay",
+"Chạm vào dây điện",
+"Đứng gần đám cháy"
+],correct:0},
+
+{q:"Việc làm nào giúp tiết kiệm điện?",a:[
+"Tắt đèn khi ra khỏi phòng",
+"Bật quạt cả ngày",
+"Mở tivi khi không xem",
+"Cắm sạc suốt ngày"
+],correct:0},
+
+{q:"Thiết bị nào tiêu thụ điện?",a:[
+"Nồi cơm điện",
+"Pin",
+"Ắc quy",
+"Ổ cắm"
+],correct:0},
+
+{q:"Một mạch điện đơn giản gồm:",a:[
+"Nguồn điện, dây dẫn, công tắc, thiết bị điện",
+"Chỉ nguồn điện",
+"Chỉ dây dẫn",
+"Chỉ bóng đèn"
+],correct:0},
+
+{q:"Để bóng đèn sáng cần:",a:[
+"Mạch điện kín",
+"Mạch điện hở",
+"Không cần nguồn điện",
+"Không cần dây dẫn"
+],correct:0},
+
+{q:"Vật nào sau đây là vật dẫn điện?",a:[
+"Sắt",
+"Cao su",
+"Thủy tinh",
+"Gỗ khô"
+],correct:0},
+
+{q:"Vật nào sau đây là vật cách điện?",a:[
+"Nhựa",
+"Đồng",
+"Sắt",
+"Nhôm"
+],correct:0},
+
+{q:"La bàn hoạt động dựa vào:",a:[
+"Từ trường Trái Đất",
+"Ánh sáng Mặt Trời",
+"Gió",
+"Nước"
+],correct:0},
+
+{q:"Nam châm hút mạnh nhất ở:",a:[
+"Hai cực",
+"Chính giữa",
+"Mọi vị trí như nhau",
+"Không hút"
+],correct:0},
+
+{q:"Cực Bắc của nam châm thường kí hiệu là:",a:[
+"N",
+"S",
+"B",
+"T"
+],correct:0},
+
+{q:"Cực Nam của nam châm thường kí hiệu là:",a:[
+"N",
+"S",
+"M",
+"C"
+],correct:1},
+
+{q:"Một chuỗi thức ăn luôn kết thúc bằng:",a:[
+"Sinh vật phân giải",
+"Thực vật",
+"Động vật ăn cỏ",
+"Sinh vật sản xuất"
+],correct:0},
+
+{q:"Vi khuẩn và nấm chủ yếu là:",a:[
+"Sinh vật phân giải",
+"Sinh vật sản xuất",
+"Động vật ăn thịt",
+"Động vật ăn cỏ"
+],correct:0},
+
+{q:"Rừng đầu nguồn có tác dụng:",a:[
+"Hạn chế lũ lụt",
+"Gây hạn hán",
+"Tăng xói mòn",
+"Làm ô nhiễm nước"
+],correct:0},
+
+{q:"Một biện pháp bảo vệ động vật quý hiếm là:",a:[
+"Không săn bắt trái phép",
+"Nuôi để lấy thịt",
+"Bẫy trong rừng",
+"Buôn bán động vật"
+],correct:0},
+
+{q:"Khẩu hiệu phù hợp với bảo vệ môi trường là:",a:[
+"Xanh - Sạch - Đẹp",
+"Xả rác mọi nơi",
+"Chặt cây gây rừng",
+"Khai thác tối đa"
+],correct:0},
+
+{q:"Sử dụng túi vải thay túi ni lông nhằm:",a:[
+"Giảm rác thải nhựa",
+"Tăng ô nhiễm",
+"Lãng phí tài nguyên",
+"Không có tác dụng"
+],correct:0},
+
+{q:"Tiết kiệm nước góp phần:",a:[
+"Bảo vệ tài nguyên nước",
+"Làm cạn nước nhanh hơn",
+"Gây ô nhiễm",
+"Không có ý nghĩa"
+],correct:0},
+
+{q:"Nguồn năng lượng sạch không gây ô nhiễm là:",a:[
+"Gió và Mặt Trời",
+"Than đá",
+"Dầu mỏ",
+"Khí đốt"
+],correct:0},
+
+{q:"Bảo vệ môi trường giúp:",a:[
+"Nâng cao chất lượng cuộc sống",
+"Tăng ô nhiễm",
+"Phá hủy hệ sinh thái",
+"Làm cạn kiệt tài nguyên"
+],correct:0},
+
+{q:"Tất cả mọi người đều cần:",a:[
+"Có ý thức bảo vệ môi trường",
+"Xả rác bừa bãi",
+"Lãng phí điện nước",
+"Phá hoại thiên nhiên"
+],correct:0}
+
+];
+
+let questions = [];
+let timeLeft = 1800;
+let interval;
+
+function startQuiz(){
+
+document.getElementById("home").style.display="none";
+document.getElementById("quizPage").style.display="block";
+document.getElementById("resultPage").style.display="none";
+
+questions=[...bank]
+.sort(()=>0.5-Math.random())
+.slice(0,20);
+
+loadQuiz();
+
+timeLeft=1800;
+
+document.getElementById("timer").style.color="#009688";
+document.getElementById("timer").innerText="⏱ 30:00";
+
+clearInterval(interval);
+
+interval=setInterval(()=>{
+
+timeLeft--;
+
+let m=Math.floor(timeLeft/60);
+let s=timeLeft%60;
+
+document.getElementById("timer").innerText=
+`⏱ ${m}:${s.toString().padStart(2,'0')}`;
+
+if(timeLeft<=60){
+document.getElementById("timer").style.color="red";
+}
+
+if(timeLeft<=0){
+clearInterval(interval);
+alert("⏰ Hết thời gian!");
+submitQuiz();
+}
+
+},1000);
+
+}
+
+function loadQuiz(){
+
+let html="";
+
+questions.forEach((q,i)=>{
+
+html+=`
+<div class="question">
+<p><b>${i+1}. ${q.q}</b></p>
+`;
+
+q.a.forEach((c,j)=>{
+
+html+=`
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${c}
+</label><br>
+`;
+
+});
+
+html+="</div>";
+
+});
+
+document.getElementById("quiz").innerHTML=html;
+
+}
+
+function submitQuiz(){
+
+clearInterval(interval);
+
+let score=0;
+let html="";
+
+questions.forEach((q,i)=>{
+
+let ans=document.querySelector(`input[name="q${i}"]:checked`);
+
+let user=ans ? parseInt(ans.value) : -1;
+
+if(user===q.correct){
+
+score++;
+
+html+=`
+<p class="correct">
+✅ Câu ${i+1}: Đúng
+</p>
+`;
+
+}else{
+
+html+=`
+<p class="wrong">
+❌ Câu ${i+1}: Sai
+<br>
+Đáp án đúng:
+<b>${q.a[q.correct]}</b>
+</p>
+`;
+
+}
+
+});
+
+document.getElementById("quizPage").style.display="none";
+document.getElementById("resultPage").style.display="block";
+
+document.getElementById("score").innerHTML=
+`<h2>Điểm: ${score}/20</h2>`;
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+function cancelQuiz(){
+
+clearInterval(interval);
+
+if(confirm("Bạn có chắc muốn hủy bài làm?")){
+
+window.location.href="index.html";
+
+}
+
+}
+
+function goHome(){
+
+clearInterval(interval);
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

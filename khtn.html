@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Môn KHTN</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    text-align:center;
+    color:white;
+}
+
+.back{
+    position:fixed;
+    top:15px;
+    left:15px;
+    background:#00bcd4;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+h1{
+    margin-top:60px;
+    font-size:32px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:80px;
+    flex-wrap:wrap;
+}
+
+.subject{
+    width:250px;
+    padding:40px;
+    background:white;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    font-size:22px;
+    font-weight:bold;
+    transition:0.3s;
+    animation:fadeIn 1s;
+}
+
+.subject:hover{
+    transform:scale(1.05);
+    background:#e0f2f1;
+}
+
+.icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="monhoc.html" class="back">⬅ Môn học</a>
+
+<h1>🔬 MÔN KHOA HỌC TỰ NHIÊN</h1>
+
+<div class="container">
+
+    <a href="hoahoc.html" class="subject">
+        <div class="icon">⚗️</div>
+        Hóa học
+    </a>
+
+    <a href="vatly.html" class="subject">
+        <div class="icon">⚛️</div>
+        Vật lý
+    </a>
+
+    <a href="sinhhoc.html" class="subject">
+        <div class="icon">🧬</div>
+        Sinh học
+    </a>
+
+</div>
+
+</body>
+</html>
